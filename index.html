@@ -4,51 +4,203 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#101827">
-<meta name="description" content="Sign in using your organisation account.">
-<title>Sign in</title>
+<meta name="description" content="Sign in to your Convex account.">
+<title>Convex Login</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:dark;--bg:#0b1220;--muted:#9aabc0;--text:#f4f7fb}
+:root{color-scheme:dark;--bg:#0b1220;--muted:#9aabc0;--text:#f4f7fb;--line:#34465e;--blue:#8ab4ff}
 *{box-sizing:border-box}
 html{min-height:100%;background:var(--bg)}
 body{margin:0;min-height:100vh;min-height:100svh;font-family:"DM Sans",system-ui,sans-serif;color:var(--text);background:radial-gradient(ellipse at 50% 0%,#1b3150 0,transparent 52%),var(--bg);display:flex;flex-direction:column;align-items:center;padding:28px 18px 20px}
 .shell{width:min(100%,440px);margin:auto}
-.card{background:linear-gradient(180deg,#142238,#101a2a);border:1px solid #2a3b52;border-radius:22px;padding:38px;box-shadow:0 28px 90px #0006}
+.card{background:linear-gradient(180deg,#142238,#101a2a);border:1px solid #2a3b52;border-radius:22px;padding:36px;box-shadow:0 28px 90px #0006}
+.brand{font-size:13px;font-weight:700;letter-spacing:2.5px;color:#a9c8f4;text-align:center;margin:0 0 22px}
 h1{font-size:27px;letter-spacing:-1px;margin:0 0 9px;text-align:center}
-.sub{color:var(--muted);text-align:center;font-size:14px;line-height:1.6;margin:0 0 30px}
-.domain{display:inline-flex;align-items:center;gap:7px;border:1px solid #2b405a;background:#17283e;border-radius:999px;padding:7px 12px;font-size:12px;color:#c7d8ee;margin:0 auto 26px;position:relative;left:50%;transform:translateX(-50%);white-space:nowrap}
-.providers{display:grid;gap:12px}
-.provider{width:100%;min-height:54px;border:1px solid #34465e;border-radius:12px;background:#f8fafc;color:#172033;font:600 15px "DM Sans",sans-serif;display:flex;align-items:center;justify-content:center;gap:12px;text-decoration:none;transition:transform .15s,box-shadow .15s,background .15s}
+.sub{color:var(--muted);text-align:center;font-size:14px;line-height:1.6;margin:0 0 24px}
+.domain{display:flex;justify-content:center;align-items:center;gap:7px;border:1px solid #2b405a;background:#17283e;border-radius:999px;padding:7px 12px;font-size:12px;color:#c7d8ee;margin:0 auto 22px;width:max-content}
+.providers{display:grid;gap:10px}
+.provider{width:100%;min-height:50px;border:1px solid var(--line);border-radius:12px;background:#f8fafc;color:#172033;font:600 14px "DM Sans",sans-serif;display:flex;align-items:center;justify-content:center;gap:12px;cursor:pointer;transition:transform .15s,box-shadow .15s,background .15s}
 .provider:hover{transform:translateY(-1px);box-shadow:0 8px 24px #0003;background:#fff}
-.provider:focus-visible{outline:3px solid #78aaff;outline-offset:3px}
-.provider svg{width:21px;height:21px;flex:none}
+.provider:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid #78aaff;outline-offset:3px}
+.provider svg{width:20px;height:20px;flex:none}
+.separator{display:flex;align-items:center;gap:12px;color:#8193aa;font-size:12px;margin:20px 0}
+.separator:before,.separator:after{content:"";height:1px;background:#30425a;flex:1}
+form{display:grid;gap:11px}
+.names{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+input{width:100%;height:48px;border:1px solid #354a65;border-radius:10px;background:#0d1929;color:#f4f7fb;padding:0 13px;font:14px "DM Sans",sans-serif}
+input::placeholder{color:#8294aa}
+.primary{height:49px;border:0;border-radius:11px;background:#dceaff;color:#12233b;font:700 14px "DM Sans",sans-serif;cursor:pointer;margin-top:3px}
+.primary:hover{background:#fff}
+.switch{border:0;background:none;color:#a9c8f4;font:600 13px "DM Sans",sans-serif;cursor:pointer;padding:14px 0 0;width:100%}
+.message{display:none;border:1px solid #405b7c;background:#142b45;color:#d9e8fb;border-radius:10px;padding:12px;font-size:13px;line-height:1.5;margin:0 0 14px}
+.message.error{border-color:#854c55;background:#351e29;color:#ffdce1}
+.message.show{display:block}
+.small{font-size:12px;color:#91a4bc;line-height:1.5;text-align:center;margin:15px 0 0}
 footer{width:100%;display:flex;justify-content:center;align-items:center;margin-top:0;padding:16px 0 2px;color:#8fa1b8;font-size:12px}
 .status{display:inline-flex;align-items:center;gap:8px}
 .dot{width:7px;height:7px;background:#55d6a3;border-radius:50%;box-shadow:0 0 10px #55d6a388}
-@media(max-width:480px){body{padding:18px 18px 16px}.card{padding:30px 22px}h1{font-size:25px}}
+[hidden]{display:none!important}
+@media(max-width:480px){body{padding:18px 18px 16px}.card{padding:29px 22px}h1{font-size:25px}}
 </style>
 </head>
 <body>
 <main class="shell">
+<section class="card" aria-labelledby="title">
+<p class="brand">CONVEX</p>
+<h1 id="title">Welcome to Convex</h1>
+<p class="sub" id="subtitle">Sign in with your Convex company account.</p>
+<div class="domain"><span aria-hidden="true">✦</span> @convex.cc.cd accounts only</div>
+<div id="message" class="message" role="status" aria-live="polite"></div>
+<div id="signedIn" hidden>
+<p class="sub" id="signedInText"></p>
+<button class="primary" id="signOut" type="button">Sign out</button>
+</div>
+<div id="authPanel">
 <div class="providers">
-<a class="provider" href="https://accounts.google.com/AccountChooser?hd=convex.abrdns.com" aria-label="Continue with Google">
-<svg viewBox="0 0 48 48" role="img" aria-label="Google">
-<path fill="#4285F4" d="M43.6 24.5c0-1.4-.1-2.8-.4-4.1H24v7.8h11c-.5 2.5-2 4.6-4.1 6l6.6 5.1c3.9-3.6 6.1-8.8 6.1-14.8z"/>
-<path fill="#34A853" d="M24 44c5.5 0 10.1-1.8 13.5-4.8l-6.6-5.1c-1.8 1.2-4.1 2-6.9 2-5.3 0-9.8-3.6-11.4-8.4l-6.8 5.2C9.2 39.5 16.1 44 24 44z"/>
-<path fill="#FBBC05" d="M12.6 27.7c-.4-1.2-.7-2.4-.7-3.7s.2-2.5.7-3.7l-6.8-5.2C4.6 17.9 4 20.9 4 24s.6 6.1 1.8 8.9l6.8-5.2z"/>
-<path fill="#EA4335" d="M24 12.2c3 0 5.7 1 7.8 3.1l5.8-5.8C34.1 6.1 29.5 4 24 4 16.1 4 9.2 8.5 5.8 15.1l6.8 5.2c1.6-4.8 6.1-8.1 11.4-8.1z"/>
-</svg>
+<button class="provider" id="google" type="button" aria-label="Continue with Google">
+<svg viewBox="0 0 48 48" role="img" aria-label="Google"><path fill="#4285F4" d="M43.6 24.5c0-1.4-.1-2.8-.4-4.1H24v7.8h11c-.5 2.5-2 4.6-4.1 6l6.6 5.1c3.9-3.6 6.1-8.8 6.1-14.8z"/><path fill="#34A853" d="M24 44c5.5 0 10.1-1.8 13.5-4.8l-6.6-5.1c-1.8 1.2-4.1 2-6.9 2-5.3 0-9.8-3.6-11.4-8.4l-6.8 5.2C9.2 39.5 16.1 44 24 44z"/><path fill="#FBBC05" d="M12.6 27.7c-.4-1.2-.7-2.4-.7-3.7s.2-2.5.7-3.7l-6.8-5.2C4.6 17.9 4 20.9 4 24s.6 6.1 1.8 8.9l6.8-5.2z"/><path fill="#EA4335" d="M24 12.2c3 0 5.7 1 7.8 3.1l5.8-5.8C34.1 6.1 29.5 4 24 4 16.1 4 9.2 8.5 5.8 15.1l6.8 5.2c1.6-4.8 6.1-8.1 11.4-8.1z"/></svg>
 Continue with Google
-</a>
-<a class="provider" href="https://login.microsoftonline.com/?whr=convex.abrdns.com" aria-label="Continue with Microsoft">
+</button>
+<button class="provider" id="microsoft" type="button" aria-label="Continue with Microsoft">
 <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#F35325" d="M1 1h10v10H1z"/><path fill="#81BC06" d="M13 1h10v10H13z"/><path fill="#05A6F0" d="M1 13h10v10H1z"/><path fill="#FFBA08" d="M13 13h10v10H13z"/></svg>
 Continue with Microsoft
-</a>
+</button>
+</div>
+<div class="separator">or use your Convex email</div>
+<form id="authForm">
+<div class="names" id="nameFields" hidden>
+<input id="firstName" autocomplete="given-name" placeholder="First name" maxlength="60">
+<input id="lastName" autocomplete="family-name" placeholder="Last name" maxlength="60">
+</div>
+<input id="email" type="email" autocomplete="username" placeholder="name@convex.cc.cd" required>
+<input id="password" type="password" autocomplete="current-password" placeholder="Password" minlength="8" required>
+<button class="primary" id="submit" type="submit">Sign in</button>
+</form>
+<button class="switch" id="mode" type="button">Create a Convex account</button>
+<button class="switch" id="resend" type="button" hidden>Resend verification email</button>
+<p class="small">Access is restricted to verified company email addresses ending in @convex.cc.cd.</p>
 </div>
 </section>
 </main>
-<footer><span class="status"><span class="dot" aria-hidden="true"></span>All systems operational</span></footer>
+<footer><span class="status"><span class="dot" aria-hidden="true"></span>Convex account services</span></footer>
+<script type="module">
+import { initializeApp } from "https://www.gstatic.com/firebasejs/11.10.0/firebase-app.js";
+import { getAuth, setPersistence, browserLocalPersistence, GoogleAuthProvider, OAuthProvider, signInWithPopup, createUserWithEmailAndPassword, signInWithEmailAndPassword, updateProfile, sendEmailVerification, sendPasswordResetEmail, signOut, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/11.10.0/firebase-auth.js";
+
+const firebaseConfig = {
+  apiKey: "AIzaSyBwBY5zkHl4ymxWF--skxcLvNttcyrHmwM",
+  authDomain: "convex-llc.firebaseapp.com",
+  projectId: "convex-llc",
+  storageBucket: "convex-llc.firebasestorage.app",
+  messagingSenderId: "603658679527",
+  appId: "1:603658679527:web:3e57023619b8f08eaa5e42",
+  measurementId: "G-HGSB2025Z6"
+};
+const app = initializeApp(firebaseConfig);
+const auth = getAuth(app);
+const $ = id => document.getElementById(id);
+let creating = false;
+let pendingVerification = false;
+
+function showMessage(message, error=false) {
+  const el=$("message"); el.textContent=message; el.className="message show"+(error?" error":"");
+}
+function clearMessage(){ $("message").className="message"; $("message").textContent=""; }
+function isConvexEmail(email){ return typeof email==="string" && /^[^\s@]+@convex\.cc\.cd$/i.test(email.trim()); }
+function requireConvexEmail(email){
+  if(!isConvexEmail(email)) throw new Error("Use your Convex company email address (name@convex.cc.cd). Personal email addresses are not allowed.");
+}
+function friendlyError(error){
+  const map={
+    "auth/email-already-in-use":"An account already exists with this email. Try signing in.",
+    "auth/invalid-email":"Enter a valid Convex email address.",
+    "auth/weak-password":"Your password must be at least 8 characters.",
+    "auth/user-not-found":"No Convex account was found with that email.",
+    "auth/wrong-password":"That password is incorrect.",
+    "auth/invalid-credential":"The email or password is incorrect.",
+    "auth/popup-closed-by-user":"The sign-in window was closed before completion.",
+    "auth/unauthorized-domain":"This login domain is not authorised in Firebase. Add www.login.convex.cc.cd to Authentication → Settings → Authorised domains.",
+    "auth/operation-not-allowed":"This sign-in method is not enabled in Firebase Authentication.",
+    "auth/account-exists-with-different-credential":"An account already exists with this email using another sign-in method."
+  };
+  return map[error.code] || error.message || "Something went wrong. Please try again.";
+}
+await setPersistence(auth,browserLocalPersistence);
+
+$("mode").addEventListener("click",()=>{
+  creating=!creating;
+  $("title").textContent=creating?"Create your Convex account":"Welcome to Convex";
+  $("subtitle").textContent=creating?"Create an account using your company email address.":"Sign in with your Convex company account.";
+  $("nameFields").hidden=!creating;
+  $("firstName").required=creating; $("lastName").required=creating;
+  $("password").autocomplete=creating?"new-password":"current-password";
+  $("submit").textContent=creating?"Create account":"Sign in";
+  $("mode").textContent=creating?"I already have an account":"Create a Convex account";
+  clearMessage();
+});
+$("authForm").addEventListener("submit",async event=>{
+  event.preventDefault(); clearMessage();
+  const email=$("email").value.trim().toLowerCase(), password=$("password").value;
+  try{
+    requireConvexEmail(email);
+    if(creating){
+      const first=$("firstName").value.trim(), last=$("lastName").value.trim();
+      if(!first||!last) throw new Error("Enter your first and last name.");
+      const credential=await createUserWithEmailAndPassword(auth,email,password);
+      await updateProfile(credential.user,{displayName:first+" "+last});
+      await sendEmailVerification(credential.user);
+      pendingVerification=true;
+      $("resend").hidden=false;
+      showMessage("Account created. Check your Convex inbox and verify your email address before signing in. You can close this page after verifying.");
+    }else{
+      const credential=await signInWithEmailAndPassword(auth,email,password);
+      requireConvexEmail(credential.user.email);
+      if(!credential.user.emailVerified){
+        pendingVerification=true; $("resend").hidden=false;
+        showMessage("Your email address is not verified yet. Check your inbox, then use the button below to resend the verification email if needed.",true);
+        await signOut(auth);
+      }
+    }
+  }catch(error){showMessage(friendlyError(error),true);}
+});
+$("resend").addEventListener("click",async()=>{
+  try{
+    const email=$("email").value.trim().toLowerCase(); requireConvexEmail(email);
+    const methods=await import("https://www.gstatic.com/firebasejs/11.10.0/firebase-auth.js");
+    const methodsForEmail=await methods.fetchSignInMethodsForEmail(auth,email);
+    if(!methodsForEmail.length) throw new Error("No account was found for that email.");
+    showMessage("For security, sign in first to request a new verification email.");
+  }catch(error){showMessage(friendlyError(error),true);}
+});
+async function providerSignIn(provider){
+  clearMessage();
+  try{
+    const result=await signInWithPopup(auth,provider);
+    requireConvexEmail(result.user.email);
+    if(!result.user.emailVerified){
+      await signOut(auth);
+      throw new Error("Your Convex email must be verified before access is granted.");
+    }
+    showMessage("You are signed in to your Convex account.");
+  }catch(error){
+    if(auth.currentUser && !isConvexEmail(auth.currentUser.email)) await signOut(auth);
+    showMessage(friendlyError(error),true);
+  }
+}
+$("google").addEventListener("click",()=>providerSignIn(new GoogleAuthProvider()));
+const microsoftProvider=new OAuthProvider("microsoft.com");
+microsoftProvider.setCustomParameters({prompt:"select_account"});
+$("microsoft").addEventListener("click",()=>providerSignIn(microsoftProvider));
+$("signOut").addEventListener("click",async()=>{await signOut(auth);showMessage("You have been signed out.");});
+onAuthStateChanged(auth,async user=>{
+  if(!user){$("authPanel").hidden=false;$("signedIn").hidden=true;return;}
+  if(!isConvexEmail(user.email)){await signOut(auth);showMessage("Only @convex.cc.cd accounts are permitted.",true);return;}
+  if(!user.emailVerified){$("authPanel").hidden=false;$("signedIn").hidden=true;$("resend").hidden=false;showMessage("Verify your Convex email address before accessing your account.",true);return;}
+  $("authPanel").hidden=true;$("signedIn").hidden=false;
+  $("signedInText").textContent="Signed in as "+(user.displayName||user.email)+" ("+user.email+").";
+});
+</script>
 </body>
 </html>
