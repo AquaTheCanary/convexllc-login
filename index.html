@@ -160,18 +160,17 @@ $("authForm").addEventListener("submit",async event=>{
       if(!credential.user.emailVerified){
         pendingVerification=true; $("resend").hidden=false;
         showMessage("Your email address is not verified yet. Check your inbox, then use the button below to resend the verification email if needed.",true);
-        await signOut(auth);
       }
     }
   }catch(error){showMessage(friendlyError(error),true);}
 });
 $("resend").addEventListener("click",async()=>{
   try{
-    const email=$("email").value.trim().toLowerCase(); requireConvexEmail(email);
-    const methods=await import("https://www.gstatic.com/firebasejs/11.10.0/firebase-auth.js");
-    const methodsForEmail=await methods.fetchSignInMethodsForEmail(auth,email);
-    if(!methodsForEmail.length) throw new Error("No account was found for that email.");
-    showMessage("For security, sign in first to request a new verification email.");
+    const user=auth.currentUser;
+    if(!user) throw new Error("Sign in with your Convex email and password first, then request a new verification email.");
+    requireConvexEmail(user.email);
+    await sendEmailVerification(user);
+    showMessage("A new verification email has been sent to "+user.email+". Check your inbox and spam folder.");
   }catch(error){showMessage(friendlyError(error),true);}
 });
 async function providerSignIn(provider){
