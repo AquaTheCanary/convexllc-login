@@ -333,3 +333,37 @@ input:focus-visible {
   }
 }
 ```
+/* =========================================
+   AUTH FORM — INPUT FIX
+========================================= */
+
+#authForm {
+  border: none !important;
+  outline: none !important;
+  box-shadow: none !important;
+}
+
+#authForm input {
+  appearance: none !important;
+  -webkit-appearance: none !important;
+
+  background: #ffffff !important;
+  color: #202a49 !important;
+
+  border: 1px solid #d5def1 !important;
+  outline: none !important;
+
+  box-shadow: none !important;
+  -webkit-box-shadow: none !important;
+}
+
+#authForm input:focus {
+  border: 1px solid #536cf0 !important;
+  outline: none !important;
+
+  box-shadow: 0 0 0 3px #536cf020 !important;
+}
+
+#authForm input:focus-visible {
+  outline: none !important;
+}
