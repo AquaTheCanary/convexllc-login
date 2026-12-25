@@ -91,16 +91,15 @@ body {
 }
 
 .brand::before {
-  content: "icon.png";
-  display: grid;
-  place-items: center;
+  content: "";
+  display: block;
   width: 34px;
   height: 34px;
   border-radius: 11px;
-  background: linear-gradient(140deg, #5b78eb, #8064e9 60%, #62cbb7);
-  color: white;
-  font-size: 17px;
-  letter-spacing: -.06em;
+  background-image: url("icon.png");
+  background-size: contain;
+  background-position: center;
+  background-repeat: no-repeat;
   box-shadow: 0 7px 18px #6675e63b;
 }
 
