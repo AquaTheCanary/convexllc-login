@@ -1,28 +1,328 @@
-/* CONVEX ACCOUNT — light, confident, accessible sign-in */
-:root{color-scheme:light!important;--bg:#edf2ff;--muted:#657392;--text:#202a49;--line:#dce4f5;--blue:#526fe8}
-html{min-height:100%;background:#edf2ff!important;color-scheme:light!important}
-body{background:radial-gradient(ellipse at 15% 5%,#dce6ff 0,transparent 35%),radial-gradient(ellipse at 90% 15%,#d9f7f0 0,transparent 32%),#f3f6ff!important;color:#202a49!important}
-.shell{width:min(100%,460px)!important}
-.card{background:radial-gradient(ellipse at 100% 0%,#e2eaff 0,transparent 48%),linear-gradient(145deg,#fff,#f7f9ff)!important;border:1px solid #dce4f5!important;border-radius:25px!important;box-shadow:0 28px 90px #354e9c20!important;padding:clamp(24px,6vw,38px)!important}
-.brand{color:#5a69d9!important}.sub{color:#657392!important}.domain{background:#eaf0ff!important;border-color:#d5dffc!important;color:#4b62bd!important}
-.provider{border-color:#dce4f5!important;border-radius:13px!important;box-shadow:0 4px 12px #405a9b0b!important;transition:transform .18s,border-color .18s,box-shadow .18s!important}
-.provider:hover{background:#f7f9ff!important;box-shadow:0 9px 22px #405a9b17!important;transform:translateY(-1px)!important}
-.provider:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid #6b7ff055!important;outline-offset:3px!important}
-input{background:#fff!important;color:#202a49!important;border-color:#d5def1!important;border-radius:11px!important}
-button[type=submit],.primary{background:linear-gradient(110deg,#526fe8,#8063e8)!important;color:#fff!important;border:0!important;border-radius:12px!important;box-shadow:0 9px 22px #526fe833!important;min-height:48px}
-.separator{color:#8390aa!important}.separator:before,.separator:after{background:#dce4f5!important}
-.message{border-radius:12px!important}
-footer{color:#75819c!important}
-@media(max-width:480px){body{padding:18px 14px!important}.card{padding:24px 19px!important}}
-@media(prefers-reduced-motion:reduce){*,*:before,*:after{transition-duration:.01ms!important;animation-duration:.01ms!important}}
+```css
+/* =========================================
+   CONVEX ACCOUNT — 2026 PRODUCT DESIGN
+   Light • Confident • Accessible
+========================================= */
 
+:root {
+  color-scheme: light !important;
 
-/* 2026 product-family finish */
-:root{--cv-ink:#20284a;--cv-muted:#687493;--cv-line:#dce4f5;--cv-blue:#536cf0;--cv-violet:#8264f6;--cv-aqua:#42bfae}
-body{font-family:Inter,ui-sans-serif,system-ui,-apple-system,sans-serif!important}
-.shell{width:min(100%,480px)!important}
-.card{padding:clamp(28px,6vw,42px)!important}
-.brand{font-size:clamp(25px,4vw,30px)!important;letter-spacing:-.055em!important}
-.provider{min-height:50px!important;font-size:14px!important}
-input{min-height:48px!important;padding:0 14px!important}
-button[type=submit],.primary{min-height:50px!important;font-weight:700!important}
+  --bg: #edf2ff;
+  --panel: #ffffff;
+  --muted: #687493;
+  --text: #20284a;
+  --line: #dce4f5;
+
+  --blue: #536cf0;
+  --violet: #8264f6;
+  --aqua: #42bfae;
+
+  --cv-ink: #20284a;
+  --cv-muted: #687493;
+  --cv-line: #dce4f5;
+}
+
+/* =========================================
+   GLOBAL
+========================================= */
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  min-height: 100%;
+  background: #edf2ff !important;
+  color-scheme: light !important;
+}
+
+body {
+  font-family: Inter, ui-sans-serif, system-ui,
+    -apple-system, sans-serif !important;
+
+  color: var(--cv-ink) !important;
+
+  background:
+    radial-gradient(
+      ellipse at 15% 5%,
+      #dce6ff 0,
+      transparent 35%
+    ),
+    radial-gradient(
+      ellipse at 90% 15%,
+      #d9f7f0 0,
+      transparent 32%
+    ),
+    #f3f6ff !important;
+}
+
+/* =========================================
+   MAIN LAYOUT
+========================================= */
+
+.shell {
+  width: min(100%, 480px) !important;
+}
+
+.card {
+  padding: clamp(28px, 6vw, 42px) !important;
+
+  background:
+    radial-gradient(
+      ellipse at 100% 0%,
+      #e2eaff 0,
+      transparent 48%
+    ),
+    linear-gradient(
+      145deg,
+      #ffffff,
+      #f7f9ff
+    ) !important;
+
+  border: 1px solid var(--cv-line) !important;
+  border-radius: 25px !important;
+
+  box-shadow:
+    0 28px 90px #354e9c20 !important;
+}
+
+/* =========================================
+   BRANDING
+========================================= */
+
+.brand {
+  color: #5a69d9 !important;
+
+  font-size: clamp(25px, 4vw, 30px) !important;
+  letter-spacing: -.055em !important;
+  font-weight: 800 !important;
+}
+
+.brand::before {
+  box-shadow:
+    0 7px 18px #6675e63b;
+}
+
+h1 {
+  color: var(--cv-ink) !important;
+}
+
+.sub {
+  color: var(--cv-muted) !important;
+}
+
+/* =========================================
+   COMPANY DOMAIN
+========================================= */
+
+.domain {
+  background: #eaf0ff !important;
+  border-color: #d5dffc !important;
+  color: #4b62bd !important;
+}
+
+/* =========================================
+   GOOGLE / MICROSOFT BUTTONS
+========================================= */
+
+.provider {
+  min-height: 50px !important;
+  font-size: 14px !important;
+
+  background: #ffffff !important;
+  color: #20284a !important;
+
+  border: 1px solid var(--cv-line) !important;
+  border-radius: 13px !important;
+
+  box-shadow: 0 4px 12px #405a9b0b !important;
+
+  transition:
+    transform .18s,
+    border-color .18s,
+    box-shadow .18s !important;
+}
+
+.provider:hover {
+  background: #f7f9ff !important;
+
+  border-color: #c6d1f5 !important;
+
+  box-shadow:
+    0 9px 22px #405a9b17 !important;
+
+  transform: translateY(-1px) !important;
+}
+
+.provider:disabled {
+  opacity: .6;
+  cursor: wait;
+}
+
+/* =========================================
+   INPUT FIELDS
+========================================= */
+
+input {
+  min-height: 48px !important;
+  padding: 0 14px !important;
+
+  background: #ffffff !important;
+  color: #202a49 !important;
+
+  border: 1px solid #d5def1 !important;
+  border-radius: 11px !important;
+}
+
+input::placeholder {
+  color: #8995af !important;
+}
+
+input:focus {
+  border-color: var(--blue) !important;
+  outline: none !important;
+
+  box-shadow:
+    0 0 0 3px #536cf020 !important;
+}
+
+/* =========================================
+   PRIMARY BUTTON
+========================================= */
+
+button[type="submit"],
+.primary {
+  min-height: 50px !important;
+
+  font-weight: 700 !important;
+
+  background:
+    linear-gradient(
+      110deg,
+      var(--blue),
+      var(--violet)
+    ) !important;
+
+  color: #ffffff !important;
+
+  border: 0 !important;
+  border-radius: 12px !important;
+
+  box-shadow:
+    0 9px 22px #526cf033 !important;
+
+  transition:
+    transform .18s,
+    box-shadow .18s,
+    filter .18s !important;
+}
+
+button[type="submit"]:hover,
+.primary:hover {
+  filter: brightness(1.07);
+
+  transform: translateY(-1px);
+}
+
+button[type="submit"]:disabled,
+.primary:disabled {
+  opacity: .6;
+  cursor: wait;
+  transform: none;
+}
+
+/* =========================================
+   SECONDARY BUTTONS
+========================================= */
+
+.switch {
+  color: #536cf0 !important;
+}
+
+.switch:hover {
+  color: #8264f6 !important;
+}
+
+/* =========================================
+   SEPARATOR
+========================================= */
+
+.separator {
+  color: #8390aa !important;
+}
+
+.separator::before,
+.separator::after {
+  background: #dce4f5 !important;
+}
+
+/* =========================================
+   MESSAGES
+========================================= */
+
+.message {
+  border-radius: 12px !important;
+
+  background: #eaf0ff !important;
+  border-color: #cbd8fa !important;
+  color: #344b91 !important;
+}
+
+.message.error {
+  background: #fff0f1 !important;
+  border-color: #f2c5cb !important;
+  color: #a52e42 !important;
+}
+
+/* =========================================
+   FOOTER
+========================================= */
+
+footer {
+  color: #75819c !important;
+}
+
+.dot {
+  background: #42bfae !important;
+  box-shadow: 0 0 10px #42bfae66 !important;
+}
+
+/* =========================================
+   ACCESSIBILITY
+========================================= */
+
+.provider:focus-visible,
+button:focus-visible,
+input:focus-visible {
+  outline: 3px solid #6b7ff055 !important;
+  outline-offset: 3px !important;
+}
+
+/* =========================================
+   MOBILE
+========================================= */
+
+@media (max-width: 480px) {
+  body {
+    padding: 18px 14px !important;
+  }
+
+  .card {
+    padding: 24px 19px !important;
+  }
+}
+
+/* =========================================
+   REDUCED MOTION
+========================================= */
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    transition-duration: .01ms !important;
+    animation-duration: .01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+```
