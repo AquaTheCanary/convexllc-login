@@ -216,7 +216,16 @@ input:focus {
   transform: translateY(-1px);
 }
 
-
+.switch {
+  border: 0;
+  background: none;
+  color: #a9c8f4;
+  font: 600 13px "DM Sans", sans-serif;
+  cursor: pointer;
+  padding: 13px 0 0;
+  width: 100%;
+}
+  
 .switch:hover {
   color: white;
   text-decoration: underline;
@@ -404,14 +413,6 @@ input:focus-visible {
 
     </form>
 
-    <button class="switch" id="resetPassword" type="button">
-      Forgot your password?
-    </button>
-
-    <button class="switch" id="mode" type="button">
-      Create a Convex account
-    </button>
-
     <button class="switch" id="resend" type="button" hidden>
       Resend verification email
     </button>
@@ -419,6 +420,10 @@ input:focus-visible {
     <p class="small">
       Access is restricted to verified company email addresses
       ending in @convex.cc.cd.
+    </p>
+    
+    <p class="small">
+      Forgot your password? Email forgot-password@it.convex.cc.cd
     </p>
 
   </div>
