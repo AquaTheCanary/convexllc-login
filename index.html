@@ -176,15 +176,50 @@ form {
   gap: 10px;
 }
 
+/* =========================================
+   INPUT FIELDS
+========================================= */
+
 input {
   width: 100%;
   min-width: 0;
   height: 49px;
-  border-radius: 10px;
-  background: #f0f1f1;
-  color: #f4f7fb;
-  padding: 0 13px;
+
+  padding: 0 14px;
+
+  background: #ffffff;
+  color: #20284a;
+
+  border: 1px solid #d5def1;
+  border-radius: 11px;
+
+  outline: none;
+  box-shadow: none;
+
   font: 14px "DM Sans", sans-serif;
+
+  transition:
+    border-color .18s,
+    box-shadow .18s;
+}
+
+input::placeholder {
+  color: #8995af;
+}
+
+input:hover {
+  border-color: #bdcbed;
+}
+
+input:focus {
+  border-color: #536cf0;
+  outline: none;
+
+  box-shadow: 0 0 0 3px #536cf020;
+}
+
+input:focus-visible {
+  outline: none;
 }
 
 input::placeholder {
