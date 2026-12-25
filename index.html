@@ -180,11 +180,14 @@ form {
    INPUT FIELDS
 ========================================= */
 
+/* =========================================
+   INPUT FIELDS
+========================================= */
+
 input {
   width: 100%;
   min-width: 0;
   height: 49px;
-
   padding: 0 14px;
 
   background: #f0f1f1;
@@ -198,9 +201,7 @@ input {
 
   font: 14px "DM Sans", sans-serif;
 
-  transition:
-    border-color .18s,
-    box-shadow .18s;
+  transition: border-color .18s, box-shadow .18s;
 }
 
 input::placeholder {
@@ -214,39 +215,48 @@ input:hover {
 input:focus {
   border-color: #536cf0;
   outline: none;
-
   box-shadow: 0 0 0 3px #536cf020;
 }
 
-input:focus-visible {
-  outline: none;
-}
-
-input::placeholder {
-  color: #8294aa;
-}
-
-input:focus {
-  outline: none;
-  border-color: #8ab4ff;
-}
+/* =========================================
+   SIGN IN BUTTON
+========================================= */
 
 .primary {
   min-height: 51px;
+  width: 100%;
+
   border: 0;
+  border-radius: 11px;
+
   background: #f0f1f1;
   color: #12233b;
+
   font: 700 14px "DM Sans", sans-serif;
   cursor: pointer;
   margin-top: 3px;
-  transition: background .15s, transform .15s;
+
+  transition:
+    background .2s,
+    color .2s,
+    transform .2s,
+    box-shadow .2s;
 }
 
 .primary:hover {
-  background: white;
-  transform: translateY(-1px);
+  background: #22c55e;
+  color: #ffffff;
+
+  box-shadow: 0 6px 18px #22c55e55;
+
+  transform: translateY(-2px);
 }
 
+.primary:disabled {
+  opacity: .6;
+  cursor: wait;
+  transform: none;
+}
 .switch {
   border: 0;
   background: none;
