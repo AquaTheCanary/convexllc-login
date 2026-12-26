@@ -737,33 +737,6 @@ $("resend").addEventListener("click", async () => {
 });
 
 
-// PASSWORD RESET
-
-$("resetPassword").addEventListener("click", async () => {
-
-  clearMessage();
-
-  const email = $("email").value.trim().toLowerCase();
-
-  try {
-
-    requireConvexEmail(email);
-
-    await sendPasswordResetEmail(auth, email);
-
-    showMessage(
-      "If an account exists for this address, a password reset email has been sent. Check your inbox and spam folder."
-    );
-
-  } catch (error) {
-
-    showMessage(friendlyError(error), true);
-
-  }
-
-});
-
-
 // GOOGLE / MICROSOFT SIGN IN
 
 async function providerSignIn(provider) {
