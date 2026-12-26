@@ -619,39 +619,6 @@ function setBusy(value) {
 await setPersistence(auth, browserLocalPersistence);
 
 
-// SWITCH BETWEEN LOGIN AND REGISTRATION
-
-$("mode").addEventListener("click", () => {
-
-  creating = !creating;
-
-  $("title").textContent = creating
-    ? "Create your Convex account"
-    : "Welcome to Convex";
-
-  $("subtitle").textContent = creating
-    ? "Create an account using your company email address."
-    : "Sign in with your Convex company account.";
-
-  $("nameFields").hidden = !creating;
-
-  $("firstName").required = creating;
-  $("lastName").required = creating;
-
-  $("password").autocomplete = creating
-    ? "new-password"
-    : "current-password";
-
-  $("resetPassword").hidden = creating;
-
-  $("mode").textContent = creating
-    ? "I already have an account"
-    : "Create a Convex account";
-
-  clearMessage();
-});
-
-
 // EMAIL AND PASSWORD LOGIN / REGISTRATION
 
 $("authForm").addEventListener("submit", async event => {
